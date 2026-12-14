@@ -189,6 +189,75 @@ footer{max-width:900px;margin:0 auto}
 .theory-review li{font-size:13px;line-height:1.6;padding-left:2px}
 .theory-review .theory-note{margin-top:12px;padding:10px 12px;border-radius:9px;background:#fff6e7;color:#805515;font-size:12px;line-height:1.55}
 
+
+/* ===== Giao dien noi bat - ban nang cap ===== */
+:root{--bg:#f4f6ff;--panel:#fff;--ink:#17213a;--muted:#69758f;--line:#e4e8f4;--blue:#5b55e7;--blue2:#f0efff;--green:#138653;--greenbg:#e9f8f0;--red:#c83e58;--redbg:#fff0f2;--shadow:0 14px 38px rgba(39,44,105,.085)}
+body{background:radial-gradient(ellipse at 8% 0%,rgba(116,108,255,.13),transparent 34%),radial-gradient(ellipse at 95% 8%,rgba(31,190,177,.10),transparent 28%),#f5f6fc;color:var(--ink)}
+header{background:linear-gradient(115deg,#171b48 0%,#34318c 48%,#6659e8 100%);padding:39px max(20px,calc((100% - 1180px)/2)) 43px;box-shadow:0 12px 35px rgba(36,34,111,.2)}
+header:before{content:"GÓC ÔN TẬP • CHỦ NGHĨA XÃ HỘI KHOA HỌC";display:inline-flex;align-items:center;margin:0 0 13px;padding:6px 11px;border:1px solid rgba(255,255,255,.25);border-radius:30px;background:rgba(255,255,255,.11);color:#e9e8ff;font-size:10px;font-weight:800;letter-spacing:1.15px}
+header:after{width:310px;height:310px;right:7%;top:-170px;border-color:rgba(255,255,255,.18);box-shadow:0 0 0 32px rgba(255,255,255,.045),0 0 0 68px rgba(255,255,255,.025)}
+header h1{font-size:clamp(30px,4.5vw,43px);letter-spacing:-1.2px;line-height:1.12}
+header p{font-size:14px;max-width:560px;color:#e0e3ff}
+.wrap{margin-top:26px;gap:21px}
+.panel{border:1px solid rgba(225,229,244,.95);border-radius:19px;box-shadow:var(--shadow)}
+.sidebar{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);padding:19px}
+.sidebar h2{display:flex;align-items:center;gap:9px;font-size:16px}
+.sidebar h2:before{content:"";width:8px;height:22px;border-radius:8px;background:linear-gradient(180deg,#7770ff,#35c7b2)}
+.chapter-btn{background:#fbfbff;border:1px solid #e9eafa;border-radius:12px;padding:12px 13px;font-weight:700}
+.chapter-btn small{font-weight:500;color:#7a849c}
+.chapter-btn:hover{background:#f5f4ff;border-color:#bcb8ff;transform:translateY(-2px);box-shadow:0 7px 15px rgba(82,76,190,.08)}
+.chapter-btn.active{background:linear-gradient(110deg,#f0efff,#effbfa);border-color:#aaa5ff;color:#423bb8;box-shadow:inset 4px 0 #6259e8,0 6px 15px rgba(82,76,190,.08)}
+.qnav button{border-radius:9px;font-weight:700;background:#fafbff}
+.qnav button.current{background:linear-gradient(135deg,#7068f2,#5149cf);border-color:#5149cf;box-shadow:0 4px 11px rgba(81,73,207,.25)}
+.qnav button.done{background:#e9f8f0;border-color:#9bd8b6;color:#147447}
+.toolbar{padding:20px 21px;border-top:3px solid #6c63ed}
+.toolbar h2{font-size:20px;letter-spacing:-.4px}
+select,.btn{border-radius:11px;min-height:42px}
+select{border:1px solid #dfe2f3;background:#fbfbff}
+.btn{font-weight:700;transition:all .18s ease}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 17px rgba(48,48,115,.13)}
+.btn.primary{background:linear-gradient(120deg,#6d63ed,#5149ce);border-color:#5149ce;box-shadow:0 6px 14px rgba(81,73,207,.2)}
+.extra-tools .btn{border-color:#e2e3f5;background:#fff}
+.extra-tools #reviewBtn{color:#3e55ad;background:linear-gradient(120deg,#f3f5ff,#fff)}
+.extra-tools #shuffleBtn{color:#536078}
+.extra-tools #examBtn{background:linear-gradient(120deg,#0f9c91,#087b82);border-color:#087b82;box-shadow:0 6px 14px rgba(8,123,130,.17)}
+.stats{gap:12px}
+.stat{position:relative;overflow:hidden;padding:16px 17px 15px;border-radius:16px}
+.stat:after{content:"";position:absolute;width:58px;height:58px;border-radius:50%;right:-20px;top:-22px;background:rgba(103,98,232,.08)}
+.stat span{font-size:12px;font-weight:700;letter-spacing:.1px}
+.stat strong{font-size:27px;color:#37358e}
+.stat:nth-child(2) strong{color:#197b9a}.stat:nth-child(3) strong{color:#138653}.stat:nth-child(4) strong{color:#b56b19}
+.progress-wrap{padding:16px 19px}
+.progress-head{font-weight:700;color:#68728b}
+.progress{height:10px;background:#ececf8}
+.progress div{background:linear-gradient(90deg,#766df2 0%,#4e9eea 55%,#26b7a5 100%)}
+.question-area{padding:21px;background:linear-gradient(180deg,#fff 0%,#fdfdff 100%)}
+.section-head{color:#5d6381}
+.section-head span:first-child{display:inline-flex;padding:5px 10px;border-radius:30px;background:#f0efff;color:#4e48bd;font-weight:800}
+.question{border:1px solid #e8e9f5;border-radius:15px;padding:18px 19px;box-shadow:0 5px 15px rgba(39,44,105,.035);transition:border-color .18s,box-shadow .18s}
+.question:hover{border-color:#c9c6f7;box-shadow:0 8px 20px rgba(55,51,140,.065)}
+.question h3{font-size:15.5px;line-height:1.65}
+.qnum{display:inline-block;color:#5149ce;background:#f0efff;border-radius:7px;padding:1px 7px;margin-right:7px}
+.option{border:1px solid #e7e9f3;background:#fdfdff;border-radius:11px;padding:11px 13px;line-height:1.6}
+.option:hover{background:#f4f3ff;border-color:#b9b4f4}
+.option input{accent-color:#5c54df}
+.option.selected{background:#f0efff;border-color:#8e87f0}
+.option.correct{background:#eaf8f0;border-color:#83cda5}
+.option.incorrect{background:#fff0f2;border-color:#e6a0ad}
+.feedback{padding:12px 14px;border-radius:11px;font-weight:600}
+.feedback.good{background:#e9f8f0;color:#126c45;border:1px solid #c9ecd8}
+.feedback.bad{background:#fff0f2;color:#a62e49;border:1px solid #f2d0d7}
+.theory-review{border:1px solid #dcdafa;background:linear-gradient(145deg,#f5f4ff,#f5fffd);border-radius:16px;padding:20px}
+.theory-review h3{color:#4039a8}
+.actions{margin-top:18px}
+.note{background:#f7f8fd;border-left:3px solid #8179ef;padding:9px 12px;border-radius:0 9px 9px 0}
+footer{padding-top:8px}
+.exam-overlay{background:rgba(242,243,255,.97)}
+.exam-top{background:linear-gradient(115deg,#171b48,#5149ce);border-radius:15px}
+.exam-q{border-radius:14px}
+@media(max-width:800px){header{padding:30px 20px 33px}.wrap{margin-top:17px}.sidebar{border-radius:16px}}
+@media(max-width:600px){header{padding:27px 17px 30px}header:before{font-size:9px;margin-bottom:12px}header h1{font-size:30px}header p{font-size:12.5px}.wrap{margin-top:13px}.toolbar{border-top-width:3px}.stat{border-radius:14px}.question-area{padding:12px}.question{padding:13px 12px}.theory-review{padding:15px}}
+
 </style>
 </head>
 <body>
