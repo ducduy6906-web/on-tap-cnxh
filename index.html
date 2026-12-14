@@ -84,14 +84,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
       <div class="actions">
         <div class="actions-left">
           <button class="btn" id="prevBtn">← Lượt trước</button>
-          <button class="btn" id="resetBtn">Làm lại toàn bộ</button>
+          <button class="btn" id="resetBtn">↻ Làm lại lượt này</button>
           <button class="btn" id="soundBtn" aria-pressed="true">🔊 Âm thanh: Bật</button>
         </div>
         <div class="actions-right">
           <button class="btn primary" id="nextBtn" disabled>Tiếp →</button>
         </div>
       </div>
-      <p class="note">Chọn đáp án cho từng câu, website sẽ hiển thị ngay kết quả và đáp án đúng. Nút “Làm lại toàn bộ” sẽ xóa kết quả đã làm của tất cả các câu.</p>
+      <p class="note">Chọn đáp án cho từng câu, website sẽ hiển thị ngay kết quả và đáp án đúng. Nút “Làm lại lượt này” chỉ xóa kết quả của các câu trong lượt hiện tại.</p>
     </section>
   </main>
 </div>
@@ -229,11 +229,12 @@ $("soundBtn").addEventListener("click",()=>{
   $("soundBtn").setAttribute("aria-pressed",String(soundEnabled));
 });
 $("resetBtn").addEventListener("click",()=>{
-  selected={};
-  graded={};
-  chapterId="all";
-  batchIndex=0;
-  render();
+  // Chỉ xóa đáp án và kết quả của lượt đang hiển thị.
+  currentBatch().forEach(q=>{
+    delete selected[q.n];
+    delete graded[q.n];
+  });
+  renderQuestions();
   window.scrollTo({top:0,behavior:"smooth"});
 });
 $("nextBtn").addEventListener("click",()=>{
