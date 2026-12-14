@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ôn tập Chủ nghĩa xã hội khoa học</title>
+<title>Đức đang ôn thi</title>
+<meta name="theme-color" content="#172b4d">
+<meta name="description" content="Website ôn tập trắc nghiệm Chủ nghĩa xã hội khoa học – Đức đang ôn thi.">
 <style>
 :root{--bg:#f4f6fa;--panel:#fff;--ink:#172033;--muted:#657087;--line:#e3e8f0;--blue:#2457c5;--blue2:#eaf0ff;--green:#16834a;--greenbg:#eaf8ef;--red:#c43d43;--redbg:#fff0f0;--shadow:0 8px 24px rgba(25,42,75,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
@@ -48,12 +50,142 @@ select,.btn{font:inherit;border-radius:8px;border:1px solid var(--line);padding:
 footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
 @media(max-width:800px){.wrap{grid-template-columns:1fr}.sidebar{position:static;max-height:none}.chapter-list{grid-template-columns:repeat(2,minmax(0,1fr))}.qnav{grid-template-columns:repeat(10,1fr)}}
 @media(max-width:520px){header{padding:20px 16px}header h1{font-size:21px}.wrap{padding:0 10px;margin:12px auto}.stats{grid-template-columns:repeat(2,1fr)}.chapter-list{grid-template-columns:1fr}.qnav{grid-template-columns:repeat(7,1fr)}.question-area{padding:12px}.question{padding:12px}.toolbar{padding:13px}}
+
+/* Giao dien moi: gon gang, de doc tren may tinh va dien thoai */
+:root{
+ --bg:#f3f6fc;--panel:#ffffff;--ink:#18243b;--muted:#68758d;--line:#e4eaf4;
+ --blue:#315bd6;--blue2:#edf2ff;--green:#16834a;--greenbg:#e9f8ef;
+ --red:#c43d43;--redbg:#fff0f0;--shadow:0 10px 30px rgba(29,48,88,.07)
+}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#eaf0ff 0,#f5f7fc 290px,#f5f7fc 100%);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{
+ background:linear-gradient(125deg,#142747 0%,#243f78 58%,#365bd0 100%);
+ padding:34px max(20px,calc((100% - 1180px)/2)) 38px;
+ position:relative;overflow:hidden
+}
+header:after{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:8%;top:-150px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+header h1{font-size:clamp(27px,4vw,38px);font-weight:800;letter-spacing:-.8px;margin:0 0 7px;position:relative;z-index:1}
+header p{font-size:14px;color:#dce6ff;position:relative;z-index:1}
+.wrap{max-width:1180px;margin:24px auto 30px;gap:20px;align-items:start}
+.panel{border:1px solid rgba(222,230,243,.95);border-radius:17px;box-shadow:var(--shadow)}
+.sidebar{padding:18px;background:rgba(255,255,255,.94)}
+.sidebar h2{font-size:16px;font-weight:750}
+.chapter-list{gap:8px}
+.chapter-btn{border:1px solid #e7ecf5;border-radius:11px;padding:11px 12px;line-height:1.4;transition:.18s}
+.chapter-btn:hover{border-color:#9eb4f4;transform:translateY(-1px);background:#f8faff}
+.chapter-btn.active{border-color:#8ea8f4;background:linear-gradient(135deg,#edf2ff,#f7f9ff);color:#2349b5;box-shadow:inset 3px 0 #315bd6}
+.chapter-btn small{font-size:11px;line-height:1.4}
+.qnav-title{font-weight:750}
+.qnav{gap:6px}
+.qnav button{border-radius:8px;min-height:31px;font-weight:600;border-color:#e7ecf5}
+.qnav button.current{box-shadow:0 3px 9px rgba(49,91,214,.2)}
+.toolbar{padding:19px 20px;margin-bottom:15px}
+.toolbar h2{font-size:19px;font-weight:750;letter-spacing:-.25px}
+.toolbar p{font-size:13px}
+select,.btn{border-radius:10px;border-color:#dfe6f1;padding:10px 13px;min-height:41px}
+select{font-weight:650;cursor:pointer}
+.btn{transition:transform .16s,box-shadow .16s,border-color .16s}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 13px rgba(28,51,100,.1);border-color:#aebff0}
+.btn.primary{background:linear-gradient(135deg,#315bd6,#2448b4);box-shadow:0 5px 12px rgba(49,91,214,.18)}
+.extra-tools{gap:10px;margin-bottom:15px}
+.extra-tools .btn{padding:11px 15px;font-weight:700}
+.extra-tools #reviewBtn{background:#fff;border-color:#dce6f7;color:#244aab}
+.extra-tools #shuffleBtn{background:#fff;border-color:#dce6f7;color:#44536e}
+.extra-tools #examBtn{background:linear-gradient(135deg,#315bd6,#2448b4)}
+.stats{gap:11px}
+.stat{padding:15px 17px}
+.stat span{font-weight:600;font-size:12px}
+.stat strong{font-size:25px;color:#203b79}
+.progress-wrap{padding:15px 18px}
+.progress{height:9px;background:#edf1f8}
+.progress div{background:linear-gradient(90deg,#5279ee,#284fc4);border-radius:10px}
+.question-area{padding:20px}
+.section-head{font-weight:650}
+.question{border-radius:14px;padding:18px;margin-bottom:13px;box-shadow:0 3px 12px rgba(28,48,85,.025)}
+.question h3{font-size:15.5px;line-height:1.65}
+.qnum{font-weight:800}
+.option{padding:11px 13px;border-radius:10px;line-height:1.55;transition:background .15s,border-color .15s}
+.option input{width:16px;height:16px;flex:0 0 auto}
+.option:hover{background:#f5f8ff}
+.option.correct{background:#edfaf2;border-color:#8bd2a8}
+.option.incorrect{background:#fff1f1;border-color:#e6a0a3}
+.feedback{border-radius:10px;padding:11px 13px;line-height:1.55}
+.actions{padding-top:3px}
+.note{line-height:1.6}
+footer{max-width:900px;margin:0 auto}
+.exam-overlay{background:rgba(242,246,253,.98);backdrop-filter:blur(8px);padding:16px}
+.exam-top{background:linear-gradient(120deg,#172b4d,#315bd6);box-shadow:0 8px 22px rgba(23,43,77,.18)}
+.exam-q{border-radius:13px;box-shadow:0 4px 14px rgba(29,48,88,.045)}
+.exam-result{border:1px solid var(--line);border-radius:14px}
+@media(max-width:800px){
+ .wrap{display:flex;flex-direction:column;margin:16px auto;gap:15px}
+ main{width:100%;order:1}
+ .sidebar{width:100%;order:2;position:static;max-height:none}
+ .chapter-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .qnav{grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ body{background:#f4f6fb}
+ header{padding:25px 17px 27px}
+ header h1{font-size:29px;letter-spacing:-.6px}
+ header p{font-size:12.5px;max-width:310px;line-height:1.5}
+ .wrap{padding:0 11px;margin:13px auto 22px;gap:13px}
+ .toolbar{padding:15px;align-items:flex-start;gap:12px}
+ .toolbar>div:first-child{width:100%}
+ .toolbar h2{font-size:17px}
+ .controls{width:100%;justify-content:space-between}
+ .controls select{flex:1;max-width:160px}
+ .extra-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .extra-tools .btn{font-size:12px;line-height:1.3;padding:10px 8px;min-height:48px}
+ .extra-tools #examBtn{grid-column:1/-1}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stat{padding:12px 13px;border-radius:13px}
+ .stat span{font-size:11px;line-height:1.35;min-height:29px}
+ .stat strong{font-size:23px}
+ .progress-wrap{padding:13px 14px}
+ .progress-head{font-size:11px;gap:8px}
+ .question-area{padding:12px;border-radius:14px}
+ .section-head{font-size:11px;margin-bottom:10px}
+ .question{padding:13px 12px;border-radius:12px}
+ .question h3{font-size:14px;line-height:1.6}
+ .option{font-size:13px;padding:10px;border-radius:9px;gap:8px}
+ .feedback{font-size:12px}
+ .actions{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+ .actions-left,.actions-right{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:100%}
+ .actions-left .btn{font-size:11.5px;padding:9px 6px;min-height:43px}
+ .actions-left #soundBtn{grid-column:1/-1}
+ .actions-right{display:block}
+ .actions-right .btn{width:100%}
+ .note{font-size:11px}
+ .sidebar{padding:14px;border-radius:14px}
+ .chapter-list{grid-template-columns:1fr;gap:7px}
+ .chapter-btn{padding:10px 11px;font-size:12px}
+ .qnav{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+ .qnav button{min-height:34px;font-size:11px}
+ .exam-overlay{padding:9px}
+ .exam-top{padding:12px;border-radius:11px}
+ .exam-top b{font-size:12px}
+ .exam-time{font-size:20px;white-space:nowrap}
+ .exam-q{padding:12px}
+ .exam-q h3{font-size:14px}
+ .exam-result{padding:13px}
+ .exam-shell>.actions{position:sticky;bottom:0;background:rgba(244,246,251,.96);padding:10px 0 calc(10px + env(safe-area-inset-bottom));}
+ .exam-shell>.actions .btn{width:100%}
+ footer{font-size:10px;padding:0 14px 22px}
+}
+@media(max-width:360px){
+ header h1{font-size:26px}
+ .extra-tools .btn{font-size:11px}
+ .actions-left .btn{font-size:10.5px}
+}
+
 </style>
 </head>
 <body>
 <header>
-  <h1>Ôn tập trắc nghiệm Chủ nghĩa xã hội khoa học</h1>
-  <p>Ngân hàng câu hỏi trong tài liệu ôn tập · 215 câu · Làm bài theo từng lượt</p>
+  <h1>Đức đang ôn thi</h1>
+  <p>Ôn tập trắc nghiệm Chủ nghĩa xã hội khoa học · 215 câu hỏi · Học chắc từng ngày</p>
 </header>
 <div class="wrap">
   <aside class="panel sidebar">
