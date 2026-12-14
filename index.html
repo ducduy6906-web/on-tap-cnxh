@@ -432,18 +432,18 @@ let soundEnabled = true;
 let audioContext = null;
 let reviewOnly=false, shuffleMode=false, shuffledQuestionOrder=[], shuffledChoiceOrder={};
 let examState=null, examTimerId=null;
-function playAnswerSound(isCorrect){
+async function playAnswerSound(isCorrect){
   if(!soundEnabled)return;
   try{
     const AudioCtx=window.AudioContext||window.webkitAudioContext;
     if(!AudioCtx)return;
-    if(!audioContext)audioContext=new AudioCtx();
-    if(audioContext.state==="suspended")audioContext.resume();
-    const now=audioContext.currentTime;
-    // Đúng: chuông 4 nốt đi lên vui tai; Sai: 3 nốt đi xuống nhẹ nhàng.
-    const notes=isCorrect
-      ?[523.25,659.25,783.99,1046.5]
-      :[392,329.63,261.63];
+    // Tạo lại bộ phát nếu iOS đã đóng AudioContext sau một thời gian.
+    if(!audioContext||audioContext.state==="closed")audioContext=new AudioCtx();
+    // Trên iPhone, phải chờ resume hoàn tất trước khi lấy currentTime và phát nốt.
+    if(audioContext.state!=="running")await audioContext.resume();
+    if(audioContext.state!=="running")return;
+    const now=audioContext.currentTime+0.025;
+    const notes=isCorrect?[523.25,659.25,783.99,1046.5]:[392,329.63,261.63];
     const gap=isCorrect?0.13:0.16;
     const duration=isCorrect?0.22:0.25;
     notes.forEach((frequency,index)=>{
@@ -460,7 +460,9 @@ function playAnswerSound(isCorrect){
       oscillator.start(start);
       oscillator.stop(start+duration+0.01);
     });
-  }catch(error){/* Bỏ qua nếu trình duyệt không hỗ trợ âm thanh. */}
+  }catch(error){
+    console.warn("Không thể phát âm thanh:",error);
+  }
 }
 function currentList(){
   let list=chapterId==="all"?QUESTIONS.slice():QUESTIONS.filter(q=>q.chapter===chapterId);
