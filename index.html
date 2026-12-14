@@ -82,13 +82,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
       <div class="section-head"><span id="batchLabel">Lượt 1</span><span id="batchRange">Câu 1–10</span></div>
       <div id="questions"></div>
       <div class="actions">
-        <div class="actions-left"><button class="btn" id="prevBtn">← Lượt trước</button></div>
+        <div class="actions-left">
+          <button class="btn" id="prevBtn">← Lượt trước</button>
+          <button class="btn" id="resetBtn">Làm lại toàn bộ</button>
+        </div>
         <div class="actions-right">
-          <button class="btn" id="submitBtn">Nộp lượt này</button>
           <button class="btn primary" id="nextBtn" disabled>Tiếp →</button>
         </div>
       </div>
-      <p class="note">Lưu ý: Đáp án chỉ xuất hiện sau khi bạn nhấn “Nộp lượt này”. Câu chưa chọn sẽ được tính là chưa đúng khi chấm lượt.</p>
+      <p class="note">Chọn đáp án cho từng câu, website sẽ hiển thị ngay kết quả và đáp án đúng. Nút “Làm lại toàn bộ” sẽ xóa kết quả đã làm của tất cả các câu.</p>
     </section>
   </main>
 </div>
@@ -165,10 +167,8 @@ function renderQuestions(){
     }
     return `<article class="question"><h3><span class="qnum">Câu ${q.n}.</span>${escapeHtml(q.q)}</h3><div class="options">${options}</div>${feedback}</article>`;
   }).join("");
-  const submitted=isBatchGraded();
-  $("submitBtn").disabled=submitted;
-  $("submitBtn").textContent=submitted?"Đã chấm lượt này":"Nộp lượt này";
-  $("nextBtn").disabled=!submitted || (batchIndex+1)*batchSize>=list.length;
+  const completed=batch.length>0 && batch.every(q=>graded[q.n]!==undefined);
+  $("nextBtn").disabled=!completed || (batchIndex+1)*batchSize>=list.length;
   $("nextBtn").textContent=(batchIndex+1)*batchSize>=list.length?"Đã hết câu":"Tiếp →";
   $("prevBtn").disabled=batchIndex===0;
   renderNav();renderStats();
@@ -188,12 +188,20 @@ $("questionNav").addEventListener("click",e=>{
 $("questions").addEventListener("change",e=>{
   if(e.target.matches('input[type="radio"]')){
     const n=Number(e.target.name.slice(1));
-    if(graded[n]===undefined){selected[n]=e.target.value;renderQuestions();}
+    if(graded[n]===undefined){
+      selected[n]=e.target.value;
+      graded[n]=selected[n]===byId[n].answer;
+      renderQuestions();
+    }
   }
 });
-$("submitBtn").addEventListener("click",()=>{
-  currentBatch().forEach(q=>{graded[q.n]=(selected[q.n]||"")===q.answer;});
-  renderQuestions();
+$("resetBtn").addEventListener("click",()=>{
+  selected={};
+  graded={};
+  chapterId="all";
+  batchIndex=0;
+  render();
+  window.scrollTo({top:0,behavior:"smooth"});
 });
 $("nextBtn").addEventListener("click",()=>{
   if(!isBatchGraded())return;
