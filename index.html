@@ -85,6 +85,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 28px}
         <div class="actions-left">
           <button class="btn" id="prevBtn">← Lượt trước</button>
           <button class="btn" id="resetBtn">Làm lại toàn bộ</button>
+          <button class="btn" id="soundBtn" aria-pressed="true">🔊 Âm thanh: Bật</button>
         </div>
         <div class="actions-right">
           <button class="btn primary" id="nextBtn" disabled>Tiếp →</button>
@@ -106,6 +107,32 @@ let selected = {};
 let graded = {};
 const $ = id => document.getElementById(id);
 const letters = ["a","b","c","d"];
+let soundEnabled = true;
+let audioContext = null;
+function playAnswerSound(isCorrect){
+  if(!soundEnabled)return;
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx)return;
+    if(!audioContext)audioContext=new AudioCtx();
+    if(audioContext.state==="suspended")audioContext.resume();
+    const now=audioContext.currentTime;
+    const notes=isCorrect?[660,880]:[260,180];
+    notes.forEach((frequency,index)=>{
+      const oscillator=audioContext.createOscillator();
+      const gain=audioContext.createGain();
+      oscillator.type="sine";
+      oscillator.frequency.setValueAtTime(frequency,now+index*0.16);
+      gain.gain.setValueAtTime(0.0001,now+index*0.16);
+      gain.gain.exponentialRampToValueAtTime(0.12,now+index*0.16+0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001,now+index*0.16+0.14);
+      oscillator.connect(gain);
+      gain.connect(audioContext.destination);
+      oscillator.start(now+index*0.16);
+      oscillator.stop(now+index*0.16+0.15);
+    });
+  }catch(error){/* Bỏ qua nếu trình duyệt không hỗ trợ âm thanh. */}
+}
 function currentList(){
   return chapterId==="all" ? QUESTIONS : QUESTIONS.filter(q=>q.chapter===chapterId);
 }
@@ -191,9 +218,15 @@ $("questions").addEventListener("change",e=>{
     if(graded[n]===undefined){
       selected[n]=e.target.value;
       graded[n]=selected[n]===byId[n].answer;
+      playAnswerSound(graded[n]);
       renderQuestions();
     }
   }
+});
+$("soundBtn").addEventListener("click",()=>{
+  soundEnabled=!soundEnabled;
+  $("soundBtn").textContent=soundEnabled?"🔊 Âm thanh: Bật":"🔇 Âm thanh: Tắt";
+  $("soundBtn").setAttribute("aria-pressed",String(soundEnabled));
 });
 $("resetBtn").addEventListener("click",()=>{
   selected={};
