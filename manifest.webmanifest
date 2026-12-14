@@ -1,0 +1,24 @@
+{
+  "name": "Đức đang ôn thi",
+  "short_name": "Ôn thi",
+  "description": "Ứng dụng ôn tập trắc nghiệm Chủ nghĩa xã hội khoa học với 215 câu hỏi và 7 chương.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f5f6fc",
+  "theme_color": "#315bd6",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
